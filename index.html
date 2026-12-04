@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raza ClipGenius AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d19;color:#fff;
+ font-family:Arial,sans-serif;padding:22px 16px;
+}
+header{text-align:center;margin:25px 0 35px}
+.logo{font-size:38px}
+h1{font-size:27px;margin:10px 0}
+h1 span{color:#60a5fa}
+.sub{color:#9ca3af;font-size:13px}
+main{max-width:550px;margin:auto}
+.card{
+ background:#111a2b;border:1px solid #27364e;
+ border-radius:18px;padding:20px;margin-bottom:18px;
+}
+h2{font-size:18px;margin:0 0 15px}
+.upload{
+ border:2px dashed #41618f;border-radius:14px;
+ padding:30px 12px;text-align:center;
+ cursor:pointer;background:#101e35;
+}
+.upload .symbol{font-size:40px}
+.upload p{color:#aab7ca;font-size:13px}
+input[type=file]{display:none}
+video{width:100%;border-radius:12px;margin-top:15px;display:none}
+select{
+ width:100%;padding:14px;background:#0b1425;
+ color:white;border:1px solid #34445e;
+ border-radius:10px;margin:8px 0 18px;
+}
+button{
+ width:100%;padding:16px;border:0;border-radius:12px;
+ background:linear-gradient(100deg,#2563eb,#7c3aed);
+ color:white;font-size:16px;font-weight:bold;
+ cursor:pointer;
+}
+button:disabled{opacity:.5}
+.note{font-size:12px;color:#9ca3af;line-height:1.6}
+footer{text-align:center;color:#64748b;font-size:12px;margin:30px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">🎬</div>
+ <h1>Raza <span>ClipGenius AI</span></h1>
+ <div class="sub">YOUR PERSONAL AI VIDEO EDITOR</div>
+</header>
+
+<main>
+ <section class="card">
+  <h2>📤 Upload Long Video</h2>
+  <label class="upload" for="videoFile">
+   <div class="symbol">☁️</div>
+   <strong>Choose your video</strong>
+   <p>Tap here to select a video from your phone</p>
+   <p>MP4, MOV and other browser-supported formats</p>
+  </label>
+  <input type="file" id="videoFile" accept="video/*">
+  <video id="preview" controls></video>
+  <p id="fileInfo" class="note">No video selected yet.</p>
+ </section>
+
+ <section class="card">
+  <h2>⚙️ Short Video Settings</h2>
+  <label>Number of Shorts</label>
+  <select id="count">
+   <option>3 Shorts</option>
+   <option selected>5 Shorts</option>
+   <option>10 Shorts</option>
+  </select>
+  <label>Clip duration</label>
+  <select id="duration">
+   <option>15–30 seconds</option>
+   <option selected>30–60 seconds</option>
+   <option>60–90 seconds</option>
+  </select>
+  <label>Editing format</label>
+  <select id="format">
+   <option selected>YouTube Shorts</option>
+   <option>Instagram Reels</option>
+   <option>TikTok</option>
+  </select>
+ </section>
+
+ <section class="card">
+  <h2>✨ Automatic AI Editing</h2>
+  <p class="note">
+   AI clip selection, automatic cutting, subtitles,
+   speaker framing and finished video downloads.
+  </p>
+  <button id="generate" disabled>✨ Generate Shorts</button>
+  <p id="status" class="note">
+   Select a video first. The editing engine will be connected in the next stage.
+  </p>
+ </section>
+</main>
+
+<footer>Made for personal use · Raza ClipGenius AI</footer>
+
+<script>
+const fileInput=document.getElementById('videoFile');
+const preview=document.getElementById('preview');
+const info=document.getElementById('fileInfo');
+const generate=document.getElementById('generate');
+let videoURL=null;
+
+fileInput.addEventListener('change',()=>{
+ const file=fileInput.files[0];
+ if(!file)return;
+ if(videoURL)URL.revokeObjectURL(videoURL);
+ videoURL=URL.createObjectURL(file);
+ preview.src=videoURL;
+ preview.style.display='block';
+ info.textContent=file.name+' · '+(file.size/1024/1024).toFixed(1)+' MB';
+ generate.disabled=false;
+ document.getElementById('status').textContent=
+ 'Video selected. The automatic editing engine is not connected yet.';
+});
+
+generate.addEventListener('click',()=>{
+ alert('Your video is selected! Next we will connect the automatic AI editing engine.');
+});
+</script>
+</body>
+    </html>
+    
